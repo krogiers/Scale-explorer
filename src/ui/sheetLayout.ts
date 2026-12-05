@@ -94,3 +94,10 @@ export function sheetBars(steps: MelodyStep[], notes: MelodyNote[][], meter: num
   if (end > t + 1e-9) push(t, end - t, { rest: true, step: steps.length - 1, start: t });
   return bars;
 }
+
+/** Halve tonen van klinkend naar geschreven: je stemming (`semis`), plus hele octaven zodat de melodie rond B4 (midden van de balk) staat. */
+export function writtenShift(bars: SheetBar[], semis: number): number {
+  const all = bars.flatMap((b) => b.events).filter((e) => !e.rest).map((e) => e.midi! + semis);
+  const avg = all.length ? all.reduce((a, b) => a + b, 0) / all.length : 71;
+  return Math.round((71 - avg) / 12) * 12 + semis;
+}

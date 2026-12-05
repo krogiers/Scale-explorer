@@ -123,6 +123,7 @@ export const en = {
   addTip: 'Put {chord} in the chart, at the cursor',
   melody: 'Melody', melodyNew: 'New melody', melodyNewTip: 'Make up a different melody over the same chart',
   melodyHelp: 'The app makes up a melody over the chart and plays it in the melody sound: a chord tone on the strong beats, scale steps in between, and often the changing note when the scale changes. It follows the style of the accompaniment: swing and bebop with swung eighths, notes just before the beat and chromatic approach notes, blues (shuffle) with riffs from the blues scale, funk with sixteenths, bossa with long shifted notes, country with rolls through the chord. The same melody keeps coming back until you ask for a new one; press 👁 to see it on a staff with the chords above.',
+  melodyExport: 'Save melody as MusicXML', melodyExportTip: 'Save the melody with its chords as a MusicXML file, to open in MuseScore, Sibelius, Finale, Dorico, … (written as you read)', melodyTitle: 'Melody in {scale} · {style}',
   melodySheet: 'Melody notes', swingFeel: 'play the eighths long-short (swing)', melodySheetShow: 'Show the melody notes', melodySheetHide: 'Hide the melody notes',
   surprise: 'Surprise me', surpriseN: 'Number of chords', surpriseCount: '{n} chords', toastSurprise: 'New chart of {n} chords',
   surpriseTip: 'A random chart in the scale you are in: starts and ends on the tonic, with a cadence that suits the mode; in between mostly falling fifths and thirds, sometimes a borrowed chord. Replaces the chart (can be undone).',

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { LETTER_PC, type Chord, type MelodyNote, type MelodyStep, type Note } from '../core';
-import { sheetBars, type SheetEvent } from './sheetLayout';
+import { sheetBars, writtenShift, type SheetEvent } from './sheetLayout';
 
 /** Halve afstand tussen twee lijnen (één trap op de balk), in px. Trap 0 = onderste lijn (E4 in de solsleutel). */
 const H = 5;
@@ -65,9 +65,7 @@ export function LeadSheet({ steps, notes, meter, spell, semis, chordName, now, l
   const BEAT = beatW(sixteenths, eighths);
   const perRow = usePerRow(box, sixteenths);
   // geschreven toonhoogtes: in je stemming, dan de hele melodie per octaaf rond B4 (midden van de balk)
-  const all = bars.flatMap((b) => b.events).filter((e) => !e.rest).map((e) => e.midi! + semis);
-  const avg = all.length ? all.reduce((a, b) => a + b, 0) / all.length : 71;
-  const shift = Math.round((71 - avg) / 12) * 12 + semis;
+  const shift = writtenShift(bars, semis);
   const bw = barW(meter, BEAT);
   const width = CLEF_W + perRow * bw;
   const rows = Array.from({ length: Math.ceil(bars.length / perRow) }, (_, r) => bars.slice(r * perRow, (r + 1) * perRow));

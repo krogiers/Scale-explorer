@@ -9,4 +9,5 @@ export { useChordPick } from './useChordPick';
 export { SizeToggle } from './SizeToggle';
 export { RepeatSigns, repeatClass } from './RepeatSigns';
 export { LeadSheet } from './LeadSheet';
-export { sheetBars, splitDur, type SheetBar, type SheetEvent } from './sheetLayout';
+export { sheetBars, splitDur, writtenShift, type SheetBar, type SheetEvent } from './sheetLayout';
+export { downloadFile, melodyXml, type MelodyXmlInfo } from './musicXml';

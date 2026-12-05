@@ -5,7 +5,7 @@ import { isSwung, LOOP_STYLES, type LoopStyle } from '../../audio/loop';
 import { fill } from '../../i18n';
 import { transposeNote } from '../../naming';
 import { BPM_MAX, BPM_MIN, chordOf, practiceAt, PRACTICE_BARS, useApp, useLoop, type CompTimbre } from '../../state';
-import { Heading, LeadSheet } from '../../ui';
+import { downloadFile, Heading, LeadSheet, melodyXml } from '../../ui';
 
 const SHEET_KEY = 'tln-mel-sheet';
 
@@ -17,6 +17,18 @@ export function LoopControls() {
   // de noten van de melodie tonen (leadsheet): een gemak per kijker, onthouden in de browser
   const [sheet, setSheetState] = useState(() => { try { return localStorage.getItem(SHEET_KEY) === '1'; } catch { return false; } });
   const setSheet = (v: boolean) => { setSheetState(v); try { localStorage.setItem(SHEET_KEY, v ? '1' : '0'); } catch { /* niet erg */ } };
+
+  // de melodie als MusicXML bewaren: zoals op de notenbalk, geschreven in je stemming
+  const exportMelody = () => {
+    if (!melody) return;
+    const style = opts.style;
+    const xml = melodyXml(melody.steps, melody.notes, {
+      title: fill(t.melodyTitle, { scale: scaleLabel(scaleOf(state.root, state.mode)), style: t.styles[style] }),
+      bpm: state.bpm, meter: state.meter, swing: isSwung(style), reading: names.reading,
+      spell: (n) => transposeNote(n, names.reading), date: new Date().toISOString().slice(0, 10),
+    });
+    downloadFile(`melodie-${style}-${state.bpm}bpm.musicxml`, xml, 'application/vnd.recordare.musicxml+xml');
+  };
 
   let now = <p className="muted small">{t.loopIdle}</p>;
   if (running && info) {
@@ -126,6 +138,7 @@ export function LoopControls() {
             <button type="button" className="meltoggle" aria-pressed={!!opts.melody} title={t.melodyHelp} onClick={() => set({ melody: !opts.melody })}>♪ {t.melody}</button>
             {opts.melody && <>
               <button type="button" className="iconbtn" title={t.melodyNewTip} aria-label={t.melodyNew} onClick={newMelody}>↻</button>
+              <button type="button" className="iconbtn" title={t.melodyExportTip} aria-label={t.melodyExport} disabled={!melody} onClick={exportMelody}>⤓</button>
               <button type="button" className="iconbtn" aria-pressed={sheet} title={sheet ? t.melodySheetHide : t.melodySheetShow} aria-label={t.melodySheet} onClick={() => setSheet(!sheet)}>👁</button>
             </>}
           </div>

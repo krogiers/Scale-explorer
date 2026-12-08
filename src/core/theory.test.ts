@@ -45,6 +45,15 @@ describe('akkoorden', () => {
     const s = scaleOf(0, 0);
     expect(romanNumeral(s, chordsOf(s, 3)[3])).toBe('♯iv°');
   });
+  it('rekent de trap in de ladder waarin je kijkt, niet in die waar het akkoord vandaan komt', () => {
+    const cIon = chordsOf(scaleOf(0, 1), 3);
+    // relatief: dezelfde akkoorden, een andere rol in A Aeolisch
+    expect(cIon.map((c) => romanNumeral(scaleOf(9, 4), c))).toEqual(['♭III', 'iv', 'v', '♭VI', '♭VII', 'i', 'ii°']);
+    // buurladder: C, Em en Am in G Ionisch
+    expect([cIon[0], cIon[2], cIon[5]].map((c) => romanNumeral(scaleOf(7, 1), c))).toEqual(['IV', 'vi', 'ii']);
+    // grondtoon buiten de ladder: B♭ (uit C Mixolydisch) in C Ionisch is ♭VII
+    expect(romanNumeral(scaleOf(0, 1), chordsOf(scaleOf(0, 2), 3)[6])).toBe('♭VII');
+  });
   it('toont functies alleen in majeur en mineur', () => {
     expect(harmonicFunction(1, 4)).toBe('D');
     expect(harmonicFunction(3, 4)).toBeNull();

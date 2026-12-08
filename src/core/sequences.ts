@@ -88,3 +88,26 @@ export function realize(seq: Sequence, tonic: PitchClass, meter: number): SeqSte
     return { root, mode, beats: Math.max(1, Math.round(bars * meter)), chord: chordsOf(scaleOf(root, mode), seq.size)[0], iv, approx: !!approx };
   });
 }
+
+/** Een plek in het schema: de ladder (grondtoon + modus) en de trap van het akkoord daarin. */
+export interface SeqPosition { root: PitchClass; mode: ModeIndex; degree: number }
+
+/**
+ * Waar elk akkoord in het schema komt. Thuis is de ladder van het akkoord op de tonica (iv 0).
+ * Heeft een akkoord dezelfde noten als thuis, dan wordt het een trap van thuis: I V vi IV in G blijft "G Ionisch" met trappen 1, 5, 6, 4,
+ * in plaats van G Ionisch, D Mixolydisch, E Aeolisch, C Lydisch (dezelfde noten, maar het verband valt weg).
+ * Een akkoord met een vreemde noot (♭VII, een geleende V7) houdt zijn eigen modus: daar is die modus juist de informatie.
+ */
+export function seqPositions(steps: SeqStep[], size: ChordSize): SeqPosition[] {
+  const home = steps.find((s) => s.iv === 0);
+  const own = (s: SeqStep): SeqPosition => ({ root: s.root, mode: s.mode, degree: 0 });
+  if (!home) return steps.map(own);
+  const H = scaleOf(home.root, home.mode);
+  const homeChords = chordsOf(H, size);
+  return steps.map((s) => {
+    const sc = scaleOf(s.root, s.mode);
+    const same = sc.pcs.size === H.pcs.size && [...sc.pcs].every((p) => H.pcs.has(p));
+    const d = homeChords.findIndex((c) => c.key === s.chord.key);
+    return same && d >= 0 ? { root: H.root, mode: H.mode, degree: d } : own(s);
+  });
+}

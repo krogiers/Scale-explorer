@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { scaleOf, numeralAt, realize, SEQ_STYLES, SEQUENCES } from '.';
+import { scaleOf, numeralAt, realize, seqPositions, SEQ_STYLES, SEQUENCES } from '.';
 
 const chordsScale = (root: number, mode: number) => scaleOf(root, mode as 0).notes.map((n) => n.pc);
 const seq = (id: string) => SEQUENCES.find((s) => s.id === id)!;
@@ -75,5 +75,21 @@ describe('progressies per stijl', () => {
     const s = realize(seq('andalusian'), 9, 4); // in A
     expect(s.map((x) => x.chord.key)).toEqual(['9:min', '7:maj', '5:maj', '4:maj']);
     expect(s.map((x) => x.approx)).toEqual([false, false, false, true]);
+  });
+});
+
+describe('sequentie in het schema', () => {
+  const pos = (id: string, tonic: number) => { const q = seq(id); return seqPositions(realize(q, tonic, 4), q.size); };
+  it('I V vi IV in G blijft G Ionisch, met trappen 1, 5, 6, 4', () => {
+    expect(pos('axis', 7)).toEqual([0, 4, 5, 3].map((degree) => ({ root: 7, mode: 1, degree })));
+  });
+  it('ii V I in C: drie trappen van C Ionisch', () => {
+    expect(pos('iiVI', 0)).toEqual([1, 4, 0].map((degree) => ({ root: 0, mode: 1, degree })));
+  });
+  it('mineur ii V i: de geleende V7 (vreemde noot B) houdt zijn eigen modus', () => {
+    expect(pos('iiVImin', 0)).toEqual([{ root: 0, mode: 4, degree: 1 }, { root: 7, mode: 2, degree: 0 }, { root: 0, mode: 4, degree: 0 }]);
+  });
+  it('♭VII IV I: het leenakkoord B♭ blijft B♭ Lydisch, F wordt IV van C Ionisch', () => {
+    expect(pos('rockPlagal', 0)).toEqual([{ root: 10, mode: 0, degree: 0 }, { root: 0, mode: 1, degree: 3 }, { root: 0, mode: 1, degree: 0 }]);
   });
 });

@@ -38,13 +38,19 @@ const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 const ROMAN_SUFFIX: Record<Quality, string> = {
   maj: '', min: '', dim: '°', aug: '+', maj7: 'maj7', '7': '7', m7: '7', m7b5: 'ø7', dim7: '°7', mM7: '(maj7)', '?': '',
 };
-/** Trapnummer ten opzichte van de majeurladder op dezelfde grondtoon, bv. ♭VII of ♯iv°. */
+/**
+ * Trapnummer ten opzichte van de majeurladder op dezelfde grondtoon, bv. ♭VII of ♯iv°.
+ * De trap komt uit s, niet uit de ladder waar het akkoord vandaan komt: C uit C Ionisch is in A Aeolisch ♭III, niet I.
+ * Ligt de grondtoon van het akkoord niet in s, dan telt de afstand tot de tonica (zoals in jazzanalyse: ♭II, ♭VI…).
+ */
 export function romanNumeral(s: Scale, c: Chord): string {
-  let a = mod12(c.root.pc - s.root) - MAJOR[c.degree];
+  const degree = s.notes.findIndex((n) => n.pc === c.root.pc);
+  if (degree < 0) return numeralAt(c.root.pc - s.root, c.quality);
+  let a = mod12(c.root.pc - s.root) - MAJOR[degree];
   if (a > 6) a -= 12;
   if (a < -6) a += 12;
   const prefix = a < 0 ? '♭'.repeat(-a) : '♯'.repeat(a);
-  let n = NUMERALS[c.degree];
+  let n = NUMERALS[degree];
   if (MINOR_LIKE.has(c.quality)) n = n.toLowerCase();
   return prefix + n + ROMAN_SUFFIX[c.quality];
 }

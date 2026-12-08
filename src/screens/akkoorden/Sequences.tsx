@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fifthsIndex, numeralAt, realize, SEQ_STYLES, SEQUENCES, type Sequence, type SeqStep, type SeqStyle } from '../../core';
+import { fifthsIndex, numeralAt, realize, seqPositions, SEQ_STYLES, SEQUENCES, type Sequence, type SeqStep, type SeqStyle } from '../../core';
 import { fill } from '../../i18n';
 import { useApp, type PathEntry } from '../../state';
 import { PlayButton, showToast } from '../../ui';
@@ -59,7 +59,8 @@ export function Sequences() {
   };
   const row = (seq: Sequence) => {
     const steps = realize(seq, tonic, state.meter);
-    const entries = steps.map(({ root, mode, beats }) => ({ root, mode, degree: 0, beats, size: seq.size }));
+    // akkoorden die in de ladder van de sequentie zitten, komen als trap van die ladder in het schema (zie seqPositions)
+    const entries = seqPositions(steps, seq.size).map((p, i) => ({ ...p, beats: steps[i].beats, size: seq.size }));
     const txt = t.seqs[seq.id];
     const isOpen = open === seq.id;
     const numerals = steps.map((s) => numeralAt(s.iv, s.chord.quality)).join(' – ');

@@ -103,7 +103,7 @@ export function JumpCard({ cur, naar, onGo }: { cur: Spot; naar: Spot | null; on
   };
   return (
     <div className="jump">
-      <h3>{label(cur)} → {label(naar)} <span className="muted small jkind">· {t.jKinds[br.kind]} · {diff}</span></h3>
+      <h3>{label(cur)} → {label(naar)} <span className="muted small jkind">· {t.jKinds[br.kind]}{n > 0 && <> · {diff}</>}</span></h3>
       {body}
       <div className="acts">
         <PlayButton id="jump" label={seq.map((s) => names.chord(s.chord)).join(' → ')} className="ghost jplay"

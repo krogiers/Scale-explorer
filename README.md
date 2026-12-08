@@ -257,7 +257,7 @@ Imaj7 = I van Ionisch     op tonica + 0
 ♭II7  = I van Mixolydisch op tonica + 1     (tritonussubstitutie)
 ```
 
-Zo hoort bij elk akkoord meteen de ladder die je erover speelt, en past elke progressie zonder uitbreiding in het schema (`PathEntry` met trap 0). De tonica is de grondtoon van de huidige ladder. De duur is maten × maatsoort, minstens één tel. `numeralAt` geeft het trapnummer ten opzichte van de tonica (♭II, ♭III, ♭V, ♭VI, ♭VII voor de tussenliggende halve tonen).
+Zo hoort bij elk akkoord meteen de ladder die je erover speelt. In het schema (`seqPositions`) wordt een akkoord met dezelfde noten als thuis (de ladder van het akkoord op de tonica) een trap van thuis: I V vi IV in G staat er als G Ionisch met trappen 1, 5, 6 en 4, niet als G Ionisch, D Mixolydisch, E Aeolisch en C Lydisch. Dat zijn dezelfde noten, maar zo blijft het verband zichtbaar. Alleen een akkoord met een vreemde noot (♭VII, een geleende V7) houdt zijn eigen modus, als trap 0. De tonica is de grondtoon van de huidige ladder. De duur is maten × maatsoort, minstens één tel. `numeralAt` geeft het trapnummer ten opzichte van de tonica (♭II, ♭III, ♭V, ♭VI, ♭VII voor de tussenliggende halve tonen).
 
 Sommige akkoorden vragen een ladder die buiten de zeven modi valt: een V7 naar mineur (harmonisch mineur, alteratie) een ♭II7 (lydisch dominant) en de V van de Andalusische cadens (Frygisch dominant). Die zijn gemarkeerd als benadering (`approx`), en de app toont dan Mixolydisch.
 
